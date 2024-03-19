@@ -1,7 +1,6 @@
 # TBD
 
 ## Manually deploy service
-
 1. Get image tag and container name
     * If you want to deploy a canon or Omnisearch, see [here](#Get-image-tag-for-canons-and-omnisearch)
     * If not, see [here](#Get-image-tag-for-pipelines-that-use-the-default-piper-kubernetesDeploy-step)
@@ -14,8 +13,8 @@
 8. Fill in the PROD_VALUES_FILE with the name of the file in which the production helm values are stored, e.g. `values_production`. If the project doesn't have a specific values file for prod, just leave this field empty as it'll default to `values.yaml`.
 9. Connect to production cluster
 10. Run the script `./manual_deploy.sh`.
-
-## Get image tag for canons and omnisearch
+---
+### Get image tag for canons and omnisearch
 1. Go to [Azure DevOps](https://dev.azure.com/hyperspace-pipelines/Concur-T2-PLMB/_build)
 2. Click on the service you need to manually deploy.
 3. Find the last full successful deployment (all checks are green).
@@ -24,8 +23,8 @@
 6. Open the downloaded file
 7. Copy `IMAGE_TAG`. Should look something like: `0.0.1-20240314171727-c56fe69c5820f07d6e679bdaafdbbb81cdb2cbfb`
 8. Copy `CONTAINER_NAME`. Should look something like: `concur-content/air-canon` <img width="619" alt="image" src="https://media.github.tools.sap/user/70259/files/5e30fdbc-6c12-487a-a8bf-90adc26c9de2">
-
-## Get image tag for pipelines that use the default piper `kubernetesDeploy` step
+---
+### Get image tag for pipelines that use the default piper `kubernetesDeploy` step
 1. Go to [Azure DevOps](https://dev.azure.com/hyperspace-pipelines/Concur-T2-PLMB/_build)
 2. Click on the service you need to manually deploy.
 3. Find the last full successful deployment (all checks are green).
@@ -36,8 +35,8 @@
 8. Also in that line, there will be a part which says `image.repository=deploy-releases-hyperspace-docker.common.repositories.cloud.sap/XXXXXX,` the XXXXX will be the container name.
      * Usually this is something like `concur-content/project-name`, but it can also just end up being the project name itself.
 
-
-## Script
+---
+### Script
 ```bash
 #!/bin/bash
 set -euo pipefail
@@ -92,11 +91,11 @@ helm upgrade --namespace default --install --wait --atomic --force --wait --debu
   --set "image.$CONTAINER_NAME.tag=$IMAGE_TAG"
 ```
 
-
-## Restart Service
+---
+### Restart Service
 1. Connect to production cluster
 2. Run `kubectl rollout restart deployment <SERVICE-NAME> -n default`
    * Example: `kubectl rollout restart deployment air-canon -n default`
-
+---
 
 

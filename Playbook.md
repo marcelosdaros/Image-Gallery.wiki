@@ -15,7 +15,7 @@
 9. Connect to production cluster
 10. Run the script `./manual_deploy.sh`.
 
-### Get image tag for canons and omnisearch
+## Get image tag for canons and omnisearch
 1. Go to [Azure DevOps](https://dev.azure.com/hyperspace-pipelines/Concur-T2-PLMB/_build)
 2. Click on the service you need to manually deploy.
 3. Find the last full successful deployment (all checks are green).
@@ -25,7 +25,7 @@
 7. Copy `IMAGE_TAG`. Should look something like: `0.0.1-20240314171727-c56fe69c5820f07d6e679bdaafdbbb81cdb2cbfb`
 8. Copy `CONTAINER_NAME`. Should look something like: `concur-content/air-canon` <img width="619" alt="image" src="https://media.github.tools.sap/user/70259/files/5e30fdbc-6c12-487a-a8bf-90adc26c9de2">
 
-### Get image tag for pipelines that use the default piper `kubernetesDeploy` step
+## Get image tag for pipelines that use the default piper `kubernetesDeploy` step
 1. Go to [Azure DevOps](https://dev.azure.com/hyperspace-pipelines/Concur-T2-PLMB/_build)
 2. Click on the service you need to manually deploy.
 3. Find the last full successful deployment (all checks are green).
@@ -37,7 +37,7 @@
      * Usually this is something like `concur-content/project-name`, but it can also just end up being the project name itself.
 
 
-### Script
+## Script
 ```bash
 #!/bin/bash
 set -euo pipefail
